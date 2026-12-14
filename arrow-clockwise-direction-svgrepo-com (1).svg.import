@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl7iy4mo3m4vf"
-path="res://.godot/imported/dirt.png-81db9f47be16674f640109976e043256.ctex"
+uid="uid://buhjx6oh8fil5"
+path="res://.godot/imported/arrow-clockwise-direction-svgrepo-com (1).svg-280fa8872e065ef60f8cb760cf3aedec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://dirt.png"
-dest_files=["res://.godot/imported/dirt.png-81db9f47be16674f640109976e043256.ctex"]
+source_file="res://arrow-clockwise-direction-svgrepo-com (1).svg"
+dest_files=["res://.godot/imported/arrow-clockwise-direction-svgrepo-com (1).svg-280fa8872e065ef60f8cb760cf3aedec.ctex"]
 
 [params]
 
@@ -41,3 +41,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
