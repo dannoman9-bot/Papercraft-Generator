@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://b1ch5ilio2ph" path="res://main.gd" id="1_uu6xs"]
 [ext_resource type="PackedScene" uid="uid://bjyf7mctgrhht" path="res://NetPreview.tscn" id="4_cm0pq"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_r0du0"]
+
 [node name="Main" type="Control" unique_id=1500865448 node_paths=PackedStringArray("net_preview", "block", "x", "y")]
 layout_mode = 3
 anchors_preset = 15
@@ -88,6 +90,7 @@ transform = Transform3D(-0.70710677, 0.49999997, 0.49999997, 0, 0.70710677, -0.7
 light_energy = 0.5
 
 [node name="Block" type="MeshInstance3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene" unique_id=1028645778]
+mesh = SubResource("BoxMesh_r0du0")
 
 [node name="Y" type="Node3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene" unique_id=649080059]
 
