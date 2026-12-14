@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://1m1gmhtchfka"]
+
+[ext_resource type="Texture2D" uid="uid://db54e556g2kjt" path="res://grass_carried.png" id="1_ngt2y"]
+[ext_resource type="Texture2D" uid="uid://buag8q55utrv2" path="res://arrow-clockwise-direction-svgrepo-com.svg" id="2_7jkf7"]
+
+[node name="Face" type="VBoxContainer" unique_id=1998901397]
+custom_minimum_size = Vector2(62, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1089.0
+offset_bottom = -522.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=754028690]
+layout_mode = 2
+text = "Select"
+
+[node name="Texture" type="TextureRect" parent="." unique_id=1461552940]
+layout_mode = 2
+texture = ExtResource("1_ngt2y")
+expand_mode = 4
+stretch_mode = 4
+
+[node name="Rotate Button" type="Button" parent="." unique_id=1607150983]
+layout_mode = 2
+theme_override_constants/icon_max_width = 16
+theme_override_icons/icon = ExtResource("2_7jkf7")
+icon = ExtResource("2_7jkf7")
+icon_alignment = 1
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=163182197]
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png")
+use_native_dialog = true

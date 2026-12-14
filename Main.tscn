@@ -1,0 +1,152 @@
+[gd_scene format=4 uid="uid://b4y7qnqfaqvmu"]
+
+[ext_resource type="PackedScene" uid="uid://1m1gmhtchfka" path="res://face.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://b1ch5ilio2ph" path="res://main.gd" id="1_uu6xs"]
+[ext_resource type="Texture2D" uid="uid://c6jwh354wipo5" path="res://grass.png" id="3_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://bjyf7mctgrhht" path="res://NetPreview.tscn" id="4_cm0pq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0ef4"]
+resource_name = "m_dd2abb1a-bb99-abb2-3e54-ae1d597e6a06"
+albedo_texture = ExtResource("3_cm0pq")
+texture_filter = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_l02pd"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAQAAAAQAAQAEAAMABQAAAAIAAwAFAAIABAAAAAYABgAAAAUAAwAEAAcABAAGAAcABwAFAAMABwAGAAUA"),
+"name": "m_dd2abb1a-bb99-abb2-3e54-ae1d597e6a06",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAAAAAAD//wAAAAAAAAAA//8AAAAA/////wAAAAD//wAA//8AAAAA/////wAAAAAAAP//AAD///////8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bo17d"]
+_surfaces = [{
+"aabb": AABB(-0.5, -0.5, -0.5, 1, 1, 1),
+"attribute_data": PackedByteArray("/z+qqgAAqqr/P1VVAABVVf9/qqr/P6qq/39VVf8/VVX/v6qq/3+qqv+/VVX/f1VV//+qqv+/qqr//1VV/79VVf9/VVX/P1VV/38AAP8/AAD/f////z////9/qqr/P6qq"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
+"material": SubResource("StandardMaterial3D_k0ef4"),
+"name": "m_dd2abb1a-bb99-abb2-3e54-ae1d597e6a06",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAAAA/////wAAAAD//wAA//8AAP///////wAA/////wAAAAD/v///AAD///+//////wAA/7//////////v///AAD//wCAAAAAAP//AID///////8AgAAA/////wCAAAAAAP///78AAAAAAAD/vwAA//////+/AAD//wAA/7//////////vwAA//////+//////wAA/78AAP//AAD/v///AAAAAP+/AAAAAAAA/7///wAA////vwAAAAD///+//3////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f////3////9/////f////3////9/////f////3///////3////9/////f////38AAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_l02pd")
+
+[node name="Main" type="Control" unique_id=1500865448 node_paths=PackedStringArray("net_preview", "block", "x", "y")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uu6xs")
+net_preview = NodePath("NetPreview")
+block = NodePath("MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene/Block")
+face = ExtResource("1_glv2v")
+x = NodePath("MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene/Y/X")
+y = NodePath("MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene/Y")
+x_sensitivity = -0.5
+y_sensitivity = -0.5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1243064360]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=762411947]
+layout_mode = 2
+
+[node name="EditorPanel" type="PanelContainer" parent="MarginContainer/HBoxContainer" unique_id=805145808]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/EditorPanel" unique_id=1179107086]
+layout_mode = 2
+
+[node name="BlockName" type="LineEdit" parent="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer" unique_id=352393965]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Block Name"
+
+[node name="FaceSelectors" type="GridContainer" parent="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer" unique_id=335366469]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 383)
+layout_mode = 2
+columns = 2
+
+[node name="Spacing" type="Control" parent="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer" unique_id=1797401347]
+custom_minimum_size = Vector2(0, 102)
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer" unique_id=1660230102]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Save"
+
+[node name="LoadButton" type="MenuButton" parent="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer" unique_id=166754695]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load"
+flat = false
+
+[node name="ExportButton" type="Button" parent="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer" unique_id=1205311106]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Export"
+
+[node name="PreviewPanel" type="SubViewportContainer" parent="MarginContainer/HBoxContainer" unique_id=1797362271]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(888, 648)
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/HBoxContainer/PreviewPanel" unique_id=1707587597]
+handle_input_locally = false
+size = Vector2i(1024, 648)
+render_target_update_mode = 4
+
+[node name="PreviewScene" type="Node3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport" unique_id=371798840]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene" unique_id=998367863]
+transform = Transform3D(0.8660254, 0.43301272, -0.24999999, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.43301266, 0, 0, 0)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene" unique_id=1641470450]
+transform = Transform3D(-0.70710677, 0.49999997, 0.49999997, 0, 0.70710677, -0.70710677, -0.70710677, -0.49999997, -0.49999997, 0, 0, 0)
+light_energy = 0.5
+
+[node name="Block" type="MeshInstance3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene" unique_id=1028645778]
+mesh = SubResource("ArrayMesh_bo17d")
+
+[node name="Y" type="Node3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene" unique_id=649080059]
+
+[node name="X" type="Node3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene/Y" unique_id=1033929546]
+
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/HBoxContainer/PreviewPanel/SubViewport/PreviewScene/Y/X" unique_id=568235295]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="NetPreview" parent="." unique_id=370704714 instance=ExtResource("4_cm0pq")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 167.0
+offset_top = 367.0
+offset_right = 1319.0
+offset_bottom = 1015.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer/SaveButton" to="." method="save_block"]
+[connection signal="about_to_popup" from="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer/LoadButton" to="." method="populate_list"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/EditorPanel/VBoxContainer/ExportButton" to="." method="export_net"]
