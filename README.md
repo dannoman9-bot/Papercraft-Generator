@@ -6,7 +6,7 @@ Generates papercraft SVG files, currently only cubes.
 
 ## Features
 
-* save and Load blocks
+* Save and Load blocks
 
 * Export SVG files
 
