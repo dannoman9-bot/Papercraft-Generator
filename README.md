@@ -6,8 +6,8 @@ Generates papercraft SVG files, currently only cubes.
 
 ## Features
 
-*Save and Load blocks
+* save and Load blocks
 
-*Export SVG files
+* Export SVG files
 
-*Drag and Drop files onto textures (if a file is dragged onto the 3D preview it applies to all faces)
+* Drag and Drop files onto textures (if a file is dragged onto the 3D preview it applies to all faces)
